@@ -25,7 +25,7 @@ namespace Bank_Application.Data
             JsonElement root = JsonDocument.Parse(json).RootElement;
 
             string? connectionString = root.GetProperty("ConnectionStrings").GetProperty("BankApplication").GetString();
-            optionsBuilder.UseMySQL(connectionString);
+            optionsBuilder.UseNpgsql(connectionString);
             base.OnConfiguring(optionsBuilder);
         }
     }
